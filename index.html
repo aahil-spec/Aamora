@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0f1f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="A special message made just for you 💙" />
+  <title>For You 💙</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <div class="particles-bg" id="particles-bg"></div>
+    <div class="glow-orb glow-orb-1"></div>
+    <div class="glow-orb glow-orb-2"></div>
+    <div class="glow-orb glow-orb-3"></div>
+    <button class="sound-toggle" id="sound-toggle" aria-label="Toggle music">🔇</button>
+    <div class="personal-watermark" id="personal-watermark"></div>
+    <div class="celebration-overlay" id="celebration-overlay"></div>
+
+    <!-- S1 — Intro -->
+    <section class="screen" id="screen-intro">
+      <h1 class="screen-title">Hey <span class="emoji-pulse">💙</span></h1>
+      <p class="screen-subtitle">I made something for you...</p>
+      <button class="btn" onclick="nextScreen()">Tap to open</button>
+    </section>
+
+    <!-- S2 — Name -->
+    <section class="screen" id="screen-name">
+      <h1 class="screen-title">This is for you,<br><span class="name-highlight glow-pulse" id="display-name">💙</span></h1>
+      <p class="screen-subtitle">Something I've been wanting to say...</p>
+      <button class="btn" onclick="nextScreen()">Continue</button>
+    </section>
+
+    <!-- S3 — Message -->
+    <section class="screen" id="screen-message">
+      <h1 class="screen-title"><span class="emoji-pulse">💌</span></h1>
+      <div class="message-container">
+        <p class="message-text"><span id="typing-output"></span><span class="typing-cursor" id="typing-cursor"></span></p>
+      </div>
+      <button class="btn btn-hidden" id="btn-after-typing" onclick="nextScreen()">Continue</button>
+    </section>
+
+    <!-- S4 — Music Player -->
+    <section class="screen" id="screen-music">
+      <div class="music-card">
+        <div class="music-disc" id="music-disc"><div class="disc-inner">💙</div></div>
+        <h2 class="music-title">A song for you 💙</h2>
+        <p class="music-artist">Press play and close your eyes</p>
+        <div class="music-progress-wrap">
+          <div class="music-progress-bar"><div class="music-progress-fill" id="music-progress-fill"></div></div>
+          <div class="music-times"><span id="music-time-current">0:00</span><span id="music-time-total">3:00</span></div>
+        </div>
+        <div class="music-controls">
+          <button class="music-btn" id="music-play-btn" onclick="MusicPlayer.toggle()">▶</button>
+        </div>
+        <p class="music-whisper">Close your eyes and listen 💙</p>
+      </div>
+      <button class="btn" onclick="nextScreen()" style="margin-top:1.5rem">Continue</button>
+    </section>
+
+    <!-- S5 — Gifts -->
+    <section class="screen" id="screen-gifts">
+      <h1 class="screen-title">I have something<br>for you <span class="emoji-pulse">💙</span></h1>
+      <p class="screen-subtitle">Tap each gift to open it</p>
+      <div class="gifts-row">
+        <div class="gift-box" id="gift-1" onclick="GiftSystem.open(1)">
+          <div class="gift-lid"><div class="gift-ribbon"></div></div>
+          <div class="gift-base"><span class="gift-emoji">🎁</span></div>
+          <div class="gift-content" id="gift-content-1">
+            <span class="gift-icon">💌</span>
+            <p class="gift-reveal-text">I don't say this enough… but you mean more to me than I can explain 💙</p>
+          </div>
+        </div>
+        <div class="gift-box" id="gift-2" onclick="GiftSystem.open(2)">
+          <div class="gift-lid"><div class="gift-ribbon"></div></div>
+          <div class="gift-base"><span class="gift-emoji">🎁</span></div>
+          <div class="gift-content" id="gift-content-2">
+            <span class="gift-icon">📸</span>
+            <p class="gift-reveal-text">This moment… I wish I could live it again with you</p>
+          </div>
+        </div>
+        <div class="gift-box" id="gift-3" onclick="GiftSystem.open(3)">
+          <div class="gift-lid"><div class="gift-ribbon"></div></div>
+          <div class="gift-base"><span class="gift-emoji">🎁</span></div>
+          <div class="gift-content" id="gift-content-3">
+            <span class="gift-icon">🎵</span>
+            <p class="gift-reveal-text">This song reminds me of you every single time 🎵</p>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-hidden" id="btn-after-gifts" onclick="nextScreen()">Let's play 🎮</button>
+    </section>
+
+    <!-- S6 — Catch Hearts ❤️ -->
+    <section class="screen" id="screen-catch">
+      <h1 class="screen-title game-title">Catch My Heart <span class="emoji-pulse">❤️</span></h1>
+      <div class="game-hud"><span class="game-hud-item">Score: <span id="catch-score">0</span></span><span class="game-hud-item">Time: <span id="catch-timer">15</span>s</span></div>
+      <div class="catch-area" id="catch-area">
+        <p class="game-start-text" id="catch-start">Tap to start!</p>
+      </div>
+      <div class="game-result" id="catch-result">
+        <p class="game-result-text" id="catch-result-text"></p>
+        <button class="btn" onclick="nextScreen()">Continue</button>
+      </div>
+    </section>
+
+    <!-- S7 — Find the Teddy 🧸 -->
+    <section class="screen" id="screen-teddy">
+      <h1 class="screen-title game-title">Find the Teddy <span class="teddy-wiggle">🧸</span></h1>
+      <p class="screen-subtitle">Tap a card to reveal</p>
+      <div class="teddy-grid" id="teddy-grid"></div>
+      <div class="game-result" id="teddy-result">
+        <p class="game-result-text" id="teddy-result-text"></p>
+        <button class="btn" onclick="nextScreen()">Continue</button>
+      </div>
+    </section>
+
+    <!-- S8 — Memory Match 💌 -->
+    <section class="screen" id="screen-memory-match">
+      <h1 class="screen-title game-title">Memory Match <span class="emoji-pulse">💌</span></h1>
+      <p class="game-hud">Pairs: <span id="match-pairs">0</span>/4</p>
+      <div class="match-grid" id="match-grid"></div>
+      <div class="game-result" id="match-result">
+        <p class="game-result-text" id="match-result-text"></p>
+        <button class="btn" onclick="nextScreen()">Continue</button>
+      </div>
+    </section>
+
+    <!-- S9 — Yes / No -->
+    <section class="screen" id="screen-yesno">
+      <h1 class="screen-title yesno-title">Do you love me? <span class="emoji-pulse">💙</span></h1>
+      <div class="yesno-area" id="yesno-area">
+        <button class="btn btn-yes" id="btn-yes" onclick="YesNoGame.yesClicked()">Yes 💙</button>
+        <button class="btn btn-no" id="btn-no">No</button>
+      </div>
+      <div class="yesno-success" id="yesno-success">
+        <p class="yesno-success-text">I knew it 💙</p>
+        <div class="yesno-hearts" id="yesno-hearts"></div>
+        <button class="btn" onclick="nextScreen()" style="margin-top:1.5rem">Continue</button>
+      </div>
+    </section>
+
+    <!-- S10 — Reward Letter + Voice -->
+    <section class="screen screen-scroll" id="screen-reward">
+      <div class="reward-letter">
+        <p class="reward-line rl-1">If you reached here…</p>
+        <p class="reward-line rl-2">it means you stayed,<br>you played,<br>and you cared enough to go through all of this.</p>
+        <p class="reward-line rl-3">And honestly…</p>
+        <p class="reward-line rl-4">that alone means everything to me.</p>
+        <p class="reward-line rl-5">I don't just like you…</p>
+        <p class="reward-line rl-6">I feel something deeper,<br>something calmer,<br>something real.</p>
+        <p class="reward-line rl-7">And I don't say this lightly—</p>
+        <p class="reward-line rl-8">I love you <span class="emoji-pulse">💙</span></p>
+      </div>
+
+      <div class="voice-card" id="voice-card">
+        <p class="voice-label">Listen till the end… 💙</p>
+        <div class="voice-controls">
+          <button class="voice-play-btn" id="voice-play-btn" onclick="VoiceMessage.toggle()">▶</button>
+          <div class="voice-progress-bar">
+            <div class="voice-progress-fill" id="voice-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+      <button class="btn" onclick="nextScreen()" style="margin-top:1.5rem">Continue</button>
+    </section>
+
+    <!-- S11 — Secret -->
+    <section class="screen" id="screen-secret">
+      <h1 class="screen-title">I left something special<br>for you <span class="emoji-pulse">💙</span></h1>
+      <div class="secret-card">
+        <div class="secret-locked" id="secret-locked">
+          <p class="secret-label">Enter the secret word</p>
+          <div class="secret-input-wrap" id="secret-input-wrap">
+            <input type="text" class="secret-input" id="secret-input" placeholder="Type here..." autocomplete="off" autocapitalize="off" />
+          </div>
+          <p class="secret-error" id="secret-error">That's not it... try again 💙</p>
+          <button class="btn btn-unlock" onclick="SecretUnlock.attempt()">Unlock</button>
+        </div>
+        <div class="secret-revealed" id="secret-revealed">
+          <p class="revealed-text">I love you forever 💙</p>
+          <div class="revealed-sparkles">✨💙✨</div>
+        </div>
+      </div>
+      <button class="btn btn-hidden" id="btn-to-final" onclick="nextScreen()">One last thing...</button>
+    </section>
+
+    <!-- S12 — Share -->
+    <section class="screen screen-scroll" id="screen-share">
+      <h1 class="screen-title">Now it's your turn <span class="emoji-pulse">💙</span></h1>
+      <p class="screen-subtitle">Create one for someone you love</p>
+      <div class="generator-card">
+        <div class="gen-field"><label class="gen-label" for="gen-name">Their name</label><input type="text" class="gen-input" id="gen-name" placeholder="e.g. Moomina" autocomplete="off" /></div>
+        <div class="gen-field"><label class="gen-label" for="gen-msg">Your message</label><textarea class="gen-input gen-textarea" id="gen-msg" placeholder="Write something special..." rows="3"></textarea></div>
+        <button class="btn btn-generate" onclick="LinkGenerator.generate()">Generate Link 💙</button>
+        <div class="gen-output" id="gen-output">
+          <p class="gen-link-label">Your link is ready:</p>
+          <div class="gen-link-box" id="gen-link-box"></div>
+          <button class="btn btn-copy" onclick="LinkGenerator.copy()">Copy Link</button>
+          <p class="gen-success" id="gen-success">Link copied 💙</p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
